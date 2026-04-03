@@ -1,6 +1,5 @@
 const Record = require('../models/Record');
 
-// GET /api/records — Viewer, Analyst, Admin
 const getRecords = async (req, res, next) => {
   try {
     const { type, category, startDate, endDate, page = 1, limit = 20 } = req.query;
@@ -41,7 +40,6 @@ const getRecords = async (req, res, next) => {
   }
 };
 
-// GET /api/records/:id — Viewer, Analyst, Admin
 const getRecordById = async (req, res, next) => {
   try {
     const record = await Record.findById(req.params.id).populate('createdBy', 'name email role');
@@ -54,7 +52,6 @@ const getRecordById = async (req, res, next) => {
   }
 };
 
-// POST /api/records — Admin only
 const createRecord = async (req, res, next) => {
   try {
     const { amount, type, category, date, description } = req.body;
@@ -80,7 +77,6 @@ const createRecord = async (req, res, next) => {
   }
 };
 
-// PATCH /api/records/:id — Admin only
 const updateRecord = async (req, res, next) => {
   try {
     const allowedFields = ['amount', 'type', 'category', 'date', 'description'];
@@ -108,7 +104,6 @@ const updateRecord = async (req, res, next) => {
   }
 };
 
-// DELETE /api/records/:id — Admin only (soft delete)
 const deleteRecord = async (req, res, next) => {
   try {
     // findByIdAndUpdate bypasses the pre-find hook so we can soft-delete
@@ -128,4 +123,10 @@ const deleteRecord = async (req, res, next) => {
   }
 };
 
-module.exports = { getRecords, getRecordById, createRecord, updateRecord, deleteRecord };
+module.exports = { 
+  getRecords, 
+  getRecordById, 
+  createRecord, 
+  updateRecord, 
+  deleteRecord 
+};

@@ -1,7 +1,6 @@
 const Record = require('../models/Record');
 
-// GET /api/dashboard/summary
-// Returns: total income, total expenses, net balance, category-wise totals, recent activity
+//total income, total expenses, net balance, category-wise totals, recent activity
 const getSummary = async (req, res, next) => {
   try {
     const { startDate, endDate } = req.query;
@@ -15,9 +14,7 @@ const getSummary = async (req, res, next) => {
 
     const baseMatch = { isDeleted: false, ...dateFilter };
 
-    // Run all aggregations in parallel
     const [totalsResult, categoryTotals, recentRecords] = await Promise.all([
-      // Total income & expenses
       Record.aggregate([
         { $match: baseMatch },
         {
@@ -29,7 +26,6 @@ const getSummary = async (req, res, next) => {
         },
       ]),
 
-      // Category-wise breakdown
       Record.aggregate([
         { $match: baseMatch },
         {
@@ -51,14 +47,12 @@ const getSummary = async (req, res, next) => {
         { $sort: { categoryTotal: -1 } },
       ]),
 
-      // Recent 10 records
       Record.find(baseMatch)
         .sort({ date: -1 })
         .limit(10)
         .populate('createdBy', 'name'),
     ]);
 
-    // Compute totals
     const totals = { income: 0, expense: 0, incomeCount: 0, expenseCount: 0 };
     totalsResult.forEach(({ _id, total, count }) => {
       if (_id === 'income') { totals.income = total; totals.incomeCount = count; }
@@ -85,8 +79,7 @@ const getSummary = async (req, res, next) => {
   }
 };
 
-// GET /api/dashboard/trends?period=monthly|weekly
-// Returns: income vs expense trend over time
+//income vs expense trend over time
 const getTrends = async (req, res, next) => {
   try {
     const { period = 'monthly', year } = req.query;
@@ -128,7 +121,6 @@ const getTrends = async (req, res, next) => {
       { $sort: isMonthly ? { '_id.month': 1 } : { '_id.week': 1 } },
     ]);
 
-    // Shape into flat period -> income/expense map
     const shaped = trends.map((t) => {
       const income = t.entries.find((e) => e.type === 'income')?.total || 0;
       const expense = t.entries.find((e) => e.type === 'expense')?.total || 0;
@@ -155,4 +147,7 @@ const getTrends = async (req, res, next) => {
   }
 };
 
-module.exports = { getSummary, getTrends };
+module.exports = { 
+  getSummary, 
+  getTrends 
+};

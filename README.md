@@ -42,7 +42,6 @@ finance-dashboard/
 │   │   ├── records.js
 │   │   └── dashboard.js
 │   ├── utils/
-│   │   └── seed.js               # Database seeder
 │   ├── app.js                    # Express app config
 │   └── server.js                 # Entry point
 ├── .env.example
@@ -110,7 +109,7 @@ Create a new user account.
 {
   "name": "Argha Maity",
   "email": "argha@gmail.com",
-  "password": "12345678",
+  "password": "argha123",
   "role": "viewer"
 }
 ```
@@ -137,7 +136,7 @@ Authenticate and receive a JWT token.
 ```json
 {
   "email": "argha@gmail.com",
-  "password": "12345678"
+  "password": "argha123"
 }
 ```
 
@@ -186,20 +185,10 @@ Permanently delete a user.
 
 ---
 
-### Financial Records — `/api/records` 🔒
+### Financial Records — `/api/records` 
 
 #### GET `/api/records` — Viewer, Analyst, Admin
 List records with optional filters and pagination.
-
-**Query params:**
-| Param     | Example          | Description             |
-|-----------|------------------|-------------------------|
-| type      | income / expense | Filter by type          |
-| category  | food             | Filter by category      |
-| startDate | 2024-01-01       | Filter from date (ISO)  |
-| endDate   | 2024-12-31       | Filter to date (ISO)    |
-| page      | 1                | Page number             |
-| limit     | 20               | Results per page (max 100) |
 
 **Response `200`:**
 ```json
@@ -228,7 +217,7 @@ Create a new financial record.
   "amount": 2500.00,
   "type": "income",
   "category": "salary",
-  "date": "2024-06-01",
+  "date": "2026-16-03",
   "description": "Monthly salary payment"
 }
 ```
@@ -247,16 +236,10 @@ Soft-deletes the record (sets `isDeleted: true`). Deleted records are excluded f
 
 ---
 
-### Dashboard — `/api/dashboard` 🔒 Analyst, Admin
+### Dashboard — `/api/dashboard`  Analyst, Admin
 
 #### GET `/api/dashboard/summary`
-Returns aggregated financial data.
-
-**Query params (optional):**
-| Param     | Example    | Description          |
-|-----------|------------|----------------------|
-| startDate | 2024-01-01 | Filter from date     |
-| endDate   | 2024-12-31 | Filter to date       |
+Returns aggregated financial data Category wise.
 
 **Response `200`:**
 ```json
@@ -290,73 +273,20 @@ Returns aggregated financial data.
 #### GET `/api/dashboard/trends`
 Returns income vs expense trends over a year.
 
-**Query params:**
-| Param  | Values          | Default  | Description               |
-|--------|-----------------|----------|---------------------------|
-| period | monthly/weekly  | monthly  | Aggregation granularity   |
-| year   | e.g. 2024       | current  | Year to analyze           |
-
 **Response `200`:**
 ```json
 {
   "success": true,
   "data": {
     "period": "monthly",
-    "year": 2024,
+    "year": 2026,
     "trends": [
-      { "period": "2024-01", "income": 8000, "expense": 3200, "net": 4800 },
-      { "period": "2024-02", "income": 7500, "expense": 2900, "net": 4600 }
+      { "period": "2026-01", "income": 8000, "expense": 3200, "net": 4800 },
+      { "period": "2026-02", "income": 7500, "expense": 2900, "net": 4600 }
     ]
   }
 }
 ```
-
----
-
-## Error Responses
-
-All errors follow a consistent format:
-
-```json
-{
-  "success": false,
-  "message": "Human-readable error description."
-}
-```
-
-| Status | Meaning                                   |
-|--------|-------------------------------------------|
-| 400    | Bad request / invalid operation           |
-| 401    | Missing or invalid JWT token              |
-| 403    | Authenticated but not authorized for action |
-| 404    | Resource not found                        |
-| 409    | Conflict (e.g. duplicate email)           |
-| 422    | Validation failed (field-level errors)    |
-| 500    | Internal server error                     |
-
-Validation errors include a field-level breakdown:
-```json
-{
-  "success": false,
-  "message": "Validation failed",
-  "errors": [
-    { "field": "amount", "message": "Amount must be a positive number" },
-    { "field": "category", "message": "Category must be one of: salary, food, ..." }
-  ]
-}
-```
-
----
-
-## Seed Accounts
-
-After running `npm run seed`:
-
-| Role    | Email                  | Password   |
-|---------|------------------------|------------|
-| Admin   | admin@finance.com      | admin123   |
-| Analyst | analyst@finance.com    | analyst123 |
-| Viewer  | viewer@finance.com     | viewer123  |
 
 ---
 
