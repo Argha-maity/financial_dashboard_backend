@@ -17,41 +17,6 @@ A role-based financial records management system built with Node.js, Express and
 
 ---
 
-## Project Structure
-
-```
-finance-dashboard/
-├── src/
-│   ├── config/
-│   │   └── db.js                 # MongoDB connection
-│   ├── models/
-│   │   ├── User.js               # User schema + roles
-│   │   └── Record.js             # Financial record schema
-│   ├── middleware/
-│   │   ├── auth.js               # JWT authenticate + role authorize
-│   │   ├── validators.js         # express-validator rule sets
-│   │   └── errorHandler.js       # Central error + 404 handler
-│   ├── controllers/
-│   │   ├── authController.js     # register, login, me
-│   │   ├── userController.js     # CRUD for users (admin)
-│   │   ├── recordController.js   # CRUD for financial records
-│   │   └── dashboardController.js# Summary & trend analytics
-│   ├── routes/
-│   │   ├── auth.js
-│   │   ├── users.js
-│   │   ├── records.js
-│   │   └── dashboard.js
-│   ├── utils/
-│   ├── app.js                    # Express app config
-│   └── server.js                 # Entry point
-├── .env.example
-├── .gitignore
-├── package.json
-└── README.md
-```
-
----
-
 ## Setup
 
 ### 1. Install dependencies
