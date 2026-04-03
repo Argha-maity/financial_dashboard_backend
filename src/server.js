@@ -1,6 +1,10 @@
-require('dotenv').config();
+const dotenv = require('dotenv');
 const app = require('./app');
 const connectDB = require('./config/db');
+
+dotenv.config({
+  path: `.env.${process.env.NODE_ENV || 'development'}`
+});
 
 const PORT = process.env.PORT || 8001;
 
